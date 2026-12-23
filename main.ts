@@ -27,7 +27,10 @@ for (let i = 0; i < n; i++) {
   const seat: number = parts[4];
 
   const cost: number = 3 * size;
-  if (size > capacity || ceiling <= cost) {
+  // Early on, a big order with almost no margin is not worth tying up
+  // 4-5 of the 24 capacity units; keep them for better orders.
+  const thinEarly: boolean = order <= 8 && size >= 4 && ceiling - cost <= 2;
+  if (size > capacity || ceiling <= cost || thinEarly) {
     answers.push("pass");
     continue;
   }
