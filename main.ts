@@ -41,8 +41,12 @@ for (let i = 0; i < n; i++) {
   let num: number;
   if (perOrder10 >= 30) num = 1;
   else if (perOrder10 >= 20) num = 2;
-  else if (perOrder10 >= 10) num = 3;
   else num = 3;
+  // Endgame: leftover capacity is worthless after order 30, so shade
+  // down to actually win the last orders instead of protecting units.
+  if (order >= 26 && num > 1) num -= 1;
+  // A fat ceiling over a small order is worth contesting harder.
+  if (size <= 2 && ceiling - cost >= 14 && num > 1) num -= 1;
   let bid: number = low + Math.floor((room * num) / 4);
   if (seat === 2 && bid > low) bid -= 1;
   if (bid < low) bid = low;
